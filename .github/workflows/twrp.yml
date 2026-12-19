@@ -30,7 +30,9 @@ jobs:
           ./repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
           ./repo sync -c -j$(nproc --all) --no-clone-bundle --no-tags
 
+      - name: Clonar Device Tree
         run: |
+          rm -rf ~/twrp/device/samsung/a73xq
           git clone --depth=1 https://github.com/eversonsouzz/android_device_samsung_a73xq.git -b main ~/twrp/device/samsung/a73xq
 
       - name: Compilar recoveryimage
