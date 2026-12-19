@@ -81,8 +81,8 @@ BOARD_AVB_RECOVERY_ROLLBACK_INDEX := 1
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
 
 # Samsung TS drivers (a73xq)
-TW_LOAD_VENDOR_MODULES := "sec_cmd.ko sec_common_fn.ko sec_secure_touch.ko sec_tclm_v2.ko sec_tsp_dumpkey.ko sec_tsp_log.ko synaptics_ts.ko"
-TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
+TW_LOAD_VENDOR_MODULES := "a52sxq_sd_ioerror.ko a52sxq_usb_glue.ko altmode-glink.ko clk-qcom.ko cmd-db.ko common_muic.ko cqhci.ko crm-v2.ko debug-regulator.ko debug_symbol.ko deferred-free-helper.ko drm_display_helper.ko dwc3-msm.ko exfat_aurora.ko fsa4480_i2c.ko gdsc-regulator.ko gh_arm_drv.ko gh_dbl.ko gh_mem_notifier.ko gh_msgq.ko gh_rm_drv.ko icc-clk.ko lcd.ko leds-s2mu106.ko llcc-qcom.ko mem_buf_dev.ko mfd_s2mu106.ko minidump.ko msm_dma_iommu_mapping.ko msm_drm.ko muic_manager.ko muic_s2mu106.ko panel_event_notifier.ko pdic_notifier_module.ko pdr_interface.ko pinctrl-msm.ko proxy-consumer.ko qcom-scm.ko qcom_dma_heaps.ko qcom_glink.ko qcom_glink_smem.ko qcom_ice.ko qcom_iommu_util.ko qcom_ipc_logging.ko qcom_pdr_msg.ko qcom_rpmh.ko qcom_smd.ko qcom_va_minidump.ko qmi_helpers.ko qti-regmap-debugfs.ko qti_pmic_glink.ko redriver.ko rproc_qcom_common.ko s2m_pdic_notifier_module.ko s2mu106_charger.ko s2mu106_fuelgauge.ko sb-core.ko sec-battery.ko sec_cmd.ko sec_common_fn.ko sec_core.ko sec_input_notifier.ko sec_panel_notifier_v2.ko sec_pd.ko sec_secure_touch.ko sec_tclm_v2.ko sec_tsp_dumpkey.ko sec_tsp_log.ko secure_buffer.ko sg.ko smem.ko socinfo.ko spmi-pmic-arb.ko switch_class.ko synaptics_ts.ko usb_notifier.ko usb_notify_layer.ko usb_typec_manager.ko vbus_notifier.ko wcd_usbss_i2c.ko"
+TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := false
 TW_LOAD_VENDOR_BOOT_MODULES := true
 
 # Properties
@@ -139,7 +139,7 @@ TARGET_RECOVERY_QCOM_RTC_FIX := true
 TW_BACKUP_EXCLUSIONS := /data/fonts
 TW_EXTRA_LANGUAGES := true
 TW_EXCLUDE_DEFAULT_USB_INIT := true
-TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO := false
 TW_INCLUDE_NTFS_3G := true
 TW_INCLUDE_LPDUMP := true
 TW_INCLUDE_LPTOOLS := true
