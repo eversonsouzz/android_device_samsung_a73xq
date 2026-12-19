@@ -32,6 +32,7 @@ on early-init
 
 on init
     setprop prepdecrypt.setpatch true
+    exec u:r:recovery:s0 -- /system/bin/load_k612_mods.sh stage1
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
@@ -40,6 +41,7 @@ on fs
     # Mount firmware
     mkdir /vendor/firmware_mnt
     mount vfat /dev/block/bootdevice/by-name/apnhlos /vendor/firmware_mnt ro
+    exec u:r:recovery:s0 -- /system/bin/load_k612_mods.sh stage2
 
 on boot
     start health-hal-2-1
@@ -50,3 +52,12 @@ service linkblobs /system/bin/linkblobs.sh
     disabled
     oneshot
     seclabel u:r:recovery:s0
+
+service k612_usb_bind /system/bin/k612_usb_bind.sh
+    user root
+    group root
+    seclabel u:r:recovery:s0
+    disabled
+
+on boot
+    start k612_usb_bind
